@@ -1,3 +1,4 @@
+
 const sectionFont = {
   fontFamily: "var(--font-nav, Arial), sans-serif",
 };
@@ -26,54 +27,118 @@ export default function TrustSection() {
     <section
       id="our-services"
       aria-labelledby="services-section-heading"
-      className="bg-[#30104B] py-16 text-[#F7F0E3] sm:py-20 lg:py-24"
+      className="
+        relative isolate overflow-hidden
+        bg-[#30104B] py-16
+        text-[#F7F0E3]
+        sm:py-20 lg:py-24
+      "
       style={sectionFont}
     >
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="relative z-10 mx-auto max-w-7xl px-6">
+
+        {/* Original section heading and content */}
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[10px] font-medium uppercase leading-5 tracking-[0.3em] text-[#C8A75E] sm:text-[11px]">
+
+          <p
+            className="
+              text-[10px] font-medium uppercase
+              leading-5 tracking-[0.3em]
+              text-[#C8A75E]
+              sm:text-[11px]
+            "
+          >
             Our Services
           </p>
 
           <h2
             id="services-section-heading"
             style={sectionFont}
-            className="mt-4 text-3xl font-normal leading-[1.15] tracking-[-0.035em] text-[#F7F0E3] sm:text-4xl lg:text-[44px]"
+            className="
+              mt-4 text-3xl font-normal
+              leading-[1.15]
+              tracking-[-0.035em]
+              text-[#F7F0E3]
+              sm:text-4xl lg:text-[44px]
+            "
           >
             A Personal Approach to Selling Your Watch.
           </h2>
 
-          <p className="mx-auto mt-5 max-w-[580px] text-[13px] font-normal leading-[1.9] tracking-[0.01em] text-[#F7F0E3]/65 sm:text-[14px]">
+          <p
+            className="
+              mx-auto mt-5 max-w-[580px]
+              text-[13px] font-normal
+              leading-[1.9]
+              tracking-[0.01em]
+              text-[#F7F0E3]/65
+              sm:text-[14px]
+            "
+          >
             Private consultations, inspection arrangements and
             personalised support throughout your watch selling
             experience.
           </p>
-
-          <div
-            aria-hidden="true"
-            className="mx-auto mt-5 h-px w-14 bg-[#C8A75E]"
-          />
         </div>
 
-        <div className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Premium individual service cards */}
+        <div
+          className="
+            mt-12 grid
+            grid-cols-1 items-stretch
+            gap-5
+            sm:grid-cols-2 sm:gap-6
+            lg:grid-cols-4 lg:gap-5
+          "
+        >
           {services.map((service) => (
             <div
               key={service.title}
-              className="bg-[#351452] p-8 transition-colors duration-300 hover:bg-[#3d195c] motion-reduce:transition-none"
+              className="
+                group relative flex min-w-0
+                flex-col overflow-hidden
+                rounded-[22px]
+                bg-[#401C59]
+                px-7 py-9
+                shadow-[0_8px_28px_rgba(12,3,23,0.15)]
+                transition-[background-color,box-shadow,transform]
+                duration-500
+                ease-[cubic-bezier(0.22,1,0.36,1)]
+                hover:-translate-y-2
+                hover:bg-[#4A2463]
+                hover:shadow-[0_22px_45px_rgba(10,2,20,0.30)]
+                motion-reduce:transform-none
+                motion-reduce:transition-none
+                sm:min-h-[260px]
+                lg:min-h-[300px]
+              "
             >
-              <div
-                aria-hidden="true"
-                className="mb-6 h-px w-10 bg-[#C8A75E]"
-              />
-
+              {/* Original service title */}
               <h3
                 style={sectionFont}
-                className="text-[19px] font-medium leading-[1.4] tracking-[-0.025em] text-[#F7F0E3]"
+                className="
+                  m-0 text-[20px]
+                  font-semibold
+                  leading-[1.4]
+                  tracking-[-0.025em]
+                  text-[#FFFFFF]
+                  sm:text-[21px]
+                "
               >
                 {service.title}
               </h3>
 
-              <p className="mt-4 text-[13px] font-normal leading-[1.9] tracking-[0.01em] text-[#F7F0E3]/65 sm:text-[14px]">
+              {/* Original service description */}
+              <p
+                className="
+                  mb-0 mt-5
+                  text-[14px]
+                  font-normal
+                  leading-[1.9]
+                  tracking-[0.005em]
+                  text-[#F7F0E3]/85
+                "
+              >
                 {service.text}
               </p>
             </div>

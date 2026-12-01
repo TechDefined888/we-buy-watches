@@ -67,11 +67,6 @@ export default function ClosingCTA() {
           <div className="relative z-20 flex min-h-[420px] flex-col justify-end px-6 pb-7 pt-36 sm:block sm:min-h-0 sm:px-12 sm:py-16 lg:min-h-[460px] lg:px-16 lg:py-20">
             <div className="max-w-[530px]">
               <div className="flex items-center gap-3 sm:gap-4">
-                <span
-                  aria-hidden="true"
-                  className="h-px w-6 shrink-0 bg-[#C8A75E] sm:w-8"
-                />
-
                 <p className="m-0 text-[8px] font-medium uppercase leading-4 tracking-[0.24em] text-[#E1C17E] sm:text-[10px] sm:leading-5 sm:tracking-[0.3em]">
                   Private Concierge
                 </p>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -8,10 +9,7 @@ const sectionFont = {
   fontFamily: "var(--font-nav, Arial), sans-serif",
 };
 
-type IconType = "watch" | "document" | "tag" | "check";
-
 type ProcessStep = {
-  icon: IconType;
   title: string;
   text: string;
   image: string;
@@ -21,7 +19,6 @@ type ProcessStep = {
 
 const steps: ProcessStep[] = [
   {
-    icon: "watch",
     title: "Submit Your Watch",
     text: "Tell us about your timepiece and provide relevant photographs and details.",
     image: "/images/process/step-1.jpg",
@@ -29,7 +26,6 @@ const steps: ProcessStep[] = [
     imagePosition: "center 60%",
   },
   {
-    icon: "document",
     title: "Personal Consultation",
     text: "Our concierge reviews your enquiry and discusses your requirements.",
     image: "/images/process/step-2.jpg",
@@ -37,7 +33,6 @@ const steps: ProcessStep[] = [
     imagePosition: "center 65%",
   },
   {
-    icon: "tag",
     title: "Inspection Arrangements",
     text: "We coordinate a suitable inspection appointment, either at participating premises or at an agreed location where available.",
     image: "/images/process/step-3.jpg",
@@ -45,7 +40,6 @@ const steps: ProcessStep[] = [
     imagePosition: "center 65%",
   },
   {
-    icon: "check",
     title: "Your Selling Opportunity",
     text: "The independent purchasing professional discusses the purchase offer and transaction directly with you.",
     image: "/images/process/step-4.jpg",
@@ -54,53 +48,11 @@ const steps: ProcessStep[] = [
   },
 ];
 
-function StepIcon({ type }: { type: IconType }) {
-  const common = {
-    width: 23,
-    height: 23,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 1.7,
-    strokeLinecap: "round" as const,
-    strokeLinejoin: "round" as const,
-  };
-
-  switch (type) {
-    case "watch":
-      return (
-        <svg {...common} aria-hidden="true">
-          <circle cx="12" cy="12" r="6" />
-          <path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4M12 9v3l2 1" />
-        </svg>
-      );
-
-    case "document":
-      return (
-        <svg {...common} aria-hidden="true">
-          <path d="M6 3h9l4 4v14H6z" />
-          <path d="M15 3v5h4M9 12h7M9 16h7" />
-        </svg>
-      );
-
-    case "tag":
-      return (
-        <svg {...common} aria-hidden="true">
-          <path d="M20 12l-8 8a2 2 0 0 1-3 0l-6-6a2 2 0 0 1 0-3l8-8h9z" />
-          <circle cx="16" cy="8" r="1.5" />
-        </svg>
-      );
-
-    case "check":
-      return (
-        <svg {...common} aria-hidden="true">
-          <path d="m5 12 5 5L20 7" />
-        </svg>
-      );
-  }
-}
-
-function Chevron({ direction }: { direction: "left" | "right" }) {
+function Chevron({
+  direction,
+}: {
+  direction: "left" | "right";
+}) {
   return (
     <svg
       aria-hidden="true"
@@ -139,11 +91,13 @@ const navigationClass = `
 
 export default function HowItWorksPreview() {
   const trackRef = useRef<HTMLDivElement>(null);
+
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
 
   useEffect(() => {
     const track = trackRef.current;
+
     if (!track) return;
 
     const updateControls = () => {
@@ -199,7 +153,10 @@ export default function HowItWorksPreview() {
     ).matches;
 
     track.scrollTo({
-      left: Math.min(maximum, Math.max(0, nextIndex * step)),
+      left: Math.min(
+        maximum,
+        Math.max(0, nextIndex * step),
+      ),
       behavior: reducedMotion ? "instant" : "smooth",
     });
   }
@@ -207,53 +164,87 @@ export default function HowItWorksPreview() {
   return (
     <section
       aria-labelledby="how-it-works-heading"
-      className="relative isolate overflow-hidden bg-white py-16 sm:py-20 lg:py-24"
+      className="
+        relative isolate overflow-hidden bg-white
+        py-16 sm:py-20 lg:py-24
+      "
       style={sectionFont}
     >
+      {/* Keep original decorative circles */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-36 top-36 h-72 w-72 rounded-full border border-[#C8A75E]/15"
+        className="
+          pointer-events-none absolute
+          -left-36 top-36 h-72 w-72
+          rounded-full border border-[#C8A75E]/15
+        "
       />
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 bottom-16 h-80 w-80 rounded-full border border-[#C8A75E]/15"
+        className="
+          pointer-events-none absolute
+          -right-32 bottom-16 h-80 w-80
+          rounded-full border border-[#C8A75E]/15
+        "
       />
 
-      <div className="relative z-10 mx-auto min-w-0 max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div
+        className="
+          relative z-10 mx-auto min-w-0
+          max-w-7xl px-5 sm:px-6 lg:px-8
+        "
+      >
+        {/* Original heading and description */}
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[10px] font-medium uppercase leading-5 tracking-[0.3em] text-[#9A7A3B] sm:text-[11px]">
+          <p
+            className="
+              text-[10px] font-medium uppercase
+              leading-5 tracking-[0.3em]
+              text-[#9A7A3B] sm:text-[11px]
+            "
+          >
             How It Works
           </p>
 
           <h2
             id="how-it-works-heading"
             style={sectionFont}
-            className="mt-4 text-3xl font-normal leading-[1.15] tracking-[-0.035em] text-[#211A26] sm:text-4xl lg:text-[44px]"
+            className="
+              mt-4 text-3xl font-normal
+              leading-[1.15] tracking-[-0.035em]
+              text-[#211A26]
+              sm:text-4xl lg:text-[44px]
+            "
           >
             A Simple, Discreet Process
           </h2>
 
-          <p className="mx-auto mt-5 max-w-[580px] text-[13px] leading-[1.9] tracking-[0.01em] text-[#211A26]/70 sm:text-[14px]">
+          <p
+            className="
+              mx-auto mt-5 max-w-[580px]
+              text-[13px] leading-[1.9]
+              tracking-[0.01em]
+              text-[#211A26]/70
+              sm:text-[14px]
+            "
+          >
             Share your watch details and let our concierge guide you
             through a private consultation, inspection arrangements
             and your selling opportunity.
           </p>
-
-          <div
-            aria-hidden="true"
-            className="mx-auto mt-5 h-px w-14 bg-[#C8A75E]"
-          />
         </div>
 
+        {/* Cards section */}
         <div
           className="
-            mx-auto mt-7 grid w-full max-w-[400px]
+            mx-auto mt-9 grid w-full max-w-[400px]
             grid-cols-[44px_minmax(0,_1fr)_44px]
             items-center gap-1
             sm:mt-12 sm:block sm:max-w-none
           "
         >
+          {/* Previous step */}
           <button
             type="button"
             aria-label="Previous process step"
@@ -265,6 +256,7 @@ export default function HowItWorksPreview() {
             <Chevron direction="left" />
           </button>
 
+          {/* Process cards */}
           <div
             id="how-it-works-cards"
             ref={trackRef}
@@ -275,126 +267,173 @@ export default function HowItWorksPreview() {
               auto-cols-[100%] grid-flow-col grid-rows-1
               items-stretch gap-4
               overflow-x-auto overscroll-x-contain
-              snap-x snap-mandatory py-4
+              snap-x snap-mandatory scroll-smooth
+              py-4
               [scrollbar-width:none]
               [&::-webkit-scrollbar]:hidden
               sm:auto-cols-auto sm:grid-flow-row
               sm:grid-cols-2 sm:grid-rows-none
               sm:gap-6 sm:overflow-visible
-              sm:overscroll-x-auto sm:snap-none sm:py-0
-              lg:grid-cols-4
+              sm:overscroll-x-auto sm:snap-none
+              sm:py-0 lg:grid-cols-4
+              motion-reduce:scroll-auto
             "
           >
             {steps.map((step) => (
               <Link
-                key={step.icon}
+                key={step.title}
                 href="/how-it-works"
                 aria-label={`Learn more about ${step.title}`}
                 className="
-                  group flex w-full min-w-0
+                  group relative flex w-full min-w-0
                   snap-start flex-col self-stretch
-                  overflow-hidden rounded-[18px]
-                  border border-[#C8A75E]/30
+                  rounded-[20px]
+                  border border-[#E8DDCA]
                   bg-[#FAF6ED]
-                  shadow-[0_4px_12px_rgba(73,48,20,0.08)]
-                  transition-[border-color,box-shadow] duration-300
+                  shadow-[0_8px_28px_rgba(73,48,20,0.08)]
+                  transition-[box-shadow,border-color,transform]
+                  duration-500 ease-out
+                  hover:-translate-y-1
                   hover:border-[#C8A75E]/70
+                  hover:shadow-[0_20px_45px_rgba(73,48,20,0.15)]
                   focus-visible:outline-2
-                  focus-visible:-outline-offset-2
+                  focus-visible:outline-offset-4
                   focus-visible:outline-[#C8A75E]
+                  motion-reduce:transform-none
                   motion-reduce:transition-none
                   sm:w-auto sm:snap-align-none
-                  sm:shadow-[0_10px_28px_rgba(73,48,20,0.10)]
-                  sm:hover:shadow-[0_14px_34px_rgba(73,48,20,0.16)]
-                  sm:focus-visible:outline-offset-4
                 "
               >
-                <div className="relative isolate h-[240px] w-full shrink-0 overflow-hidden bg-[#211A26] sm:h-[215px]">
+                {/* Folder-style image reveal */}
+                <div
+                  className="
+                    relative h-[220px] w-full shrink-0
+                    overflow-hidden rounded-t-[19px]
+                    bg-[#211A26]
+                    transition-[height]
+                    duration-700
+                    ease-[cubic-bezier(0.22,1,0.36,1)]
+                    sm:h-[190px]
+                    sm:group-hover:h-[235px]
+                    motion-reduce:transition-none
+                  "
+                >
                   <Image
                     src={step.image}
                     alt={step.alt}
                     fill
                     sizes="(min-width: 1280px) 286px, (min-width: 1024px) calc((100vw - 136px) / 4), (min-width: 640px) calc((100vw - 72px) / 2), (min-width: 440px) 304px, calc(100vw - 136px)"
-                    className="object-cover"
+                    className="
+                      object-cover
+                      transition-transform duration-700
+                      ease-[cubic-bezier(0.22,1,0.36,1)]
+                      group-hover:scale-[1.06]
+                      motion-reduce:transform-none
+                      motion-reduce:transition-none
+                    "
                     style={{
                       objectPosition: step.imagePosition,
                     }}
                   />
 
+                  {/* Existing subtle image gradient */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0"
+                    className="
+                      pointer-events-none absolute inset-0
+                    "
                     style={{
                       background:
                         "linear-gradient(135deg, rgba(0,0,0,0.22), transparent 55%)",
                     }}
                   />
 
-                  <span
-                    aria-hidden="true"
-                    className="
-                      absolute left-3 top-3 z-10
-                      flex h-8 w-8 items-center justify-center
-                      rounded-full border border-[#C8A75E]/65
-                      bg-[#C8A75E] text-[#211A26]
-                      shadow-[0_4px_12px_rgba(0,0,0,0.15)]
-                      transition-colors duration-300
-                      [&>svg]:h-[18px] [&>svg]:w-[18px]
-                      sm:left-5 sm:top-4 sm:h-11 sm:w-11
-                      sm:bg-[#FFFAF0] sm:text-[#A77E32]
-                      sm:[&>svg]:h-[23px] sm:[&>svg]:w-[23px]
-                      group-hover:bg-[#C8A75E]
-                      group-hover:text-[#211A26]
-                      motion-reduce:transition-none
-                    "
-                  >
-                    <StepIcon type={step.icon} />
-                  </span>
-                </div>
-
-                <div className="flex flex-1 flex-col px-4 pb-4 pt-4 sm:px-6 sm:pb-5 sm:pt-6">
+                  {/* Decorative folder cover:
+                      slides away when card opens */}
                   <div
                     aria-hidden="true"
-                    className="mb-2 h-px w-6 shrink-0 bg-[#C8A75E] sm:mb-3 sm:w-8"
+                    className="
+                      pointer-events-none absolute
+                      inset-x-0 bottom-0 h-[27%]
+                      bg-gradient-to-t
+                      from-[#FAF6ED]/95
+                      via-[#FAF6ED]/60
+                      to-transparent
+                      transition-[opacity,transform]
+                      duration-700
+                      ease-[cubic-bezier(0.22,1,0.36,1)]
+                      group-hover:translate-y-full
+                      group-hover:opacity-0
+                      motion-reduce:transition-none
+                    "
                   />
+                </div>
 
+                {/* Folder document details */}
+                <div
+                  className="
+                    relative flex flex-1 flex-col
+                    rounded-b-[19px]
+                    bg-[#FAF6ED]
+                    px-5 pb-5 pt-5
+                    sm:px-5 sm:pb-6 sm:pt-6
+                    lg:px-6
+                  "
+                >
                   <h3
                     style={sectionFont}
-                    className="m-0 text-[16px] font-medium leading-[1.35] tracking-[-0.025em] text-[#30104B] sm:text-[19px] sm:leading-[1.4]"
+                    className="
+                      m-0 text-[17px] font-semibold
+                      leading-[1.35]
+                      tracking-[-0.025em]
+                      text-[#30104B]
+                      sm:text-[18px]
+                      lg:text-[19px]
+                    "
                   >
                     {step.title}
                   </h3>
 
-                  <p className="mb-0 mt-2 text-[12px] font-normal leading-[1.6] text-[#211A26]/75 sm:mt-3 sm:text-[13px] sm:leading-[1.7]">
+                  <p
+                    className="
+                      mb-0 mt-3
+                      text-[13px] font-normal
+                      leading-[1.8]
+                      text-[#39313C]
+                      sm:text-[13px]
+                      lg:text-[14px]
+                    "
+                  >
                     {step.text}
                   </p>
 
-                  <div className="mt-auto flex justify-end pt-4 sm:pt-6">
+                  {/* Original arrow functionality */}
+                  <div
+                    className="
+                      mt-auto flex justify-end
+                      pt-5 sm:pt-6
+                    "
+                  >
                     <span
                       aria-hidden="true"
                       className="
-                        flex h-7 w-7 shrink-0
-                        items-center justify-center rounded-full
+                        flex h-8 w-8 shrink-0
+                        items-center justify-center
+                        rounded-full
                         border border-[#C8A75E]
-                        bg-[#C8A75E] text-sm text-[#211A26]
-                        transition-colors duration-300
-                        sm:h-9 sm:w-9 sm:bg-transparent
-                        sm:text-base sm:text-[#9A7A3B]
+                        bg-transparent
+                        text-base text-[#9A7A3B]
+                        transition-[background-color,color,transform]
+                        duration-300
+                        group-hover:translate-x-0.5
                         group-hover:bg-[#C8A75E]
                         group-hover:text-[#211A26]
+                        motion-reduce:transform-none
                         motion-reduce:transition-none
+                        sm:h-9 sm:w-9
                       "
                     >
-                      <span
-                        className="
-                          transition-transform duration-300
-                          group-hover:translate-x-0.5
-                          motion-reduce:transform-none
-                          motion-reduce:transition-none
-                        "
-                      >
-                        →
-                      </span>
+                      →
                     </span>
                   </div>
                 </div>
@@ -402,6 +441,7 @@ export default function HowItWorksPreview() {
             ))}
           </div>
 
+          {/* Next step */}
           <button
             type="button"
             aria-label="Next process step"
@@ -414,6 +454,7 @@ export default function HowItWorksPreview() {
           </button>
         </div>
 
+        {/* Original CTA */}
         <div className="mt-7 flex justify-center sm:mt-12">
           <Link
             href="/how-it-works"

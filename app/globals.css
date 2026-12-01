@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -158,19 +159,16 @@ img {
 #wbw-navbar .wbw-announcement p {
   margin: 0;
   color: #000000 !important;
-  font-size: 8px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0.24em;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.18em;
   text-align: center;
   text-transform: uppercase;
 }
 
 #wbw-navbar .wbw-announcement-line {
-  width: 40px;
-  height: 1px;
-  flex-shrink: 0;
-  background: #000000 !important;
+  display: none;
 }
 
 /* Purple main bar */
@@ -214,8 +212,8 @@ img {
 
 #wbw-navbar .wbw-logo {
   display: block;
-  width: 52px;
-  height: 52px;
+  width: 60px;
+  height: 60px;
   flex-shrink: 0;
   object-fit: contain;
   transition:
@@ -230,8 +228,8 @@ img {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding-left: 12px;
-  border-left: 1px solid rgb(225 193 126 / 35%);
+  padding-left: 0;
+  border-left: none;
 }
 
 #wbw-navbar .wbw-brand-name {
@@ -436,9 +434,16 @@ img {
     color 200ms ease;
 }
 
-#wbw-navbar .wbw-valuation > span:last-child {
-  font-size: 21px;
-  line-height: 1;
+#wbw-navbar .wbw-valuation > svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+#wbw-navbar .wbw-valuation:hover > svg {
+  transform: translateX(3px);
 }
 
 #wbw-navbar .wbw-valuation:hover {
@@ -601,8 +606,8 @@ img {
 }
 
 #wbw-navbar.wbw-is-scrolled .wbw-logo {
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
 }
 
 #wbw-navbar.wbw-is-scrolled .wbw-brand-name {
@@ -717,8 +722,13 @@ img {
   }
 
   #wbw-navbar .wbw-logo {
-    width: 44px;
-    height: 44px;
+    width: 52px;
+    height: 52px;
+  }
+
+  #wbw-navbar.wbw-is-scrolled .wbw-logo {
+    width: 48px;
+    height: 48px;
   }
 
   #wbw-navbar .wbw-brand-name {
@@ -775,8 +785,8 @@ img {
   }
 
   #wbw-navbar .wbw-logo {
-    width: 43px;
-    height: 43px;
+    width: 46px;
+    height: 46px;
   }
 
   #wbw-navbar .wbw-brand-name {
@@ -801,6 +811,11 @@ img {
 
   #wbw-navbar .wbw-expanded-search {
     max-width: 560px;
+  }
+
+  #wbw-navbar .wbw-announcement p {
+    font-size: 10px;
+    letter-spacing: 0.12em;
   }
 
   #wbw-navbar .wbw-search-field {
@@ -830,8 +845,8 @@ img {
   }
 
   #wbw-navbar.wbw-is-scrolled .wbw-logo {
-    width: 43px;
-    height: 43px;
+    width: 46px;
+    height: 46px;
   }
 
   #wbw-navbar.wbw-is-scrolled .wbw-brand-name {
@@ -927,8 +942,8 @@ img {
   }
 
   #wbw-navbar .wbw-announcement p {
-    font-size: 7px;
-    letter-spacing: 0.15em;
+    font-size: 9px;
+    letter-spacing: 0.1em;
   }
 
   #wbw-navbar .wbw-announcement-line {
@@ -947,13 +962,13 @@ img {
   }
 
   #wbw-navbar .wbw-logo {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
   }
 
   #wbw-navbar .wbw-brand-copy {
     gap: 5px;
-    padding-left: 9px;
+    padding-left: 0;
   }
 
   #wbw-navbar .wbw-brand-name {
@@ -976,8 +991,8 @@ img {
   }
 
   #wbw-navbar.wbw-is-scrolled .wbw-logo {
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
   }
 
   #wbw-navbar.wbw-is-scrolled .wbw-brand-name {
@@ -1212,10 +1227,11 @@ img {
 
 #wbw-navbar .wbw-announcement-line,
 #wbw-navbar.wbw-is-scrolled .wbw-announcement-line {
-  background: #000000 !important;
+  display: none;
 }
 
 /* Mobile navbar search icon */
+
 @media (max-width: 1023px) {
   .wbw-header-space {
     height: 104px;
@@ -1274,7 +1290,9 @@ img {
     max-height: calc(100dvh - 97px);
   }
 }
+
 /* We Buy Watches navbar */
+
 #wbw-navbar .wbw-announcement p {
   font-weight: 700;
 }
@@ -1282,4 +1300,58 @@ img {
 #wbw-navbar .wbw-search-field,
 #wbw-navbar .wbw-valuation {
   border-radius: 9999px;
+}
+
+/* ==========================================
+   WBW — SCROLLED NAVBAR CENTER ALIGNMENT FIX
+   ========================================== */
+
+@media (min-width: 1024px) {
+
+  /* Equal left/right grid space */
+  #wbw-navbar.wbw-is-scrolled .wbw-main-inner {
+    grid-template-columns:
+      minmax(0, 1fr)
+      max-content
+      minmax(0, 1fr);
+  }
+
+  /* Keep navigation at exact screen center */
+  #wbw-navbar.wbw-is-scrolled .wbw-center {
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    justify-self: center;
+    align-self: center;
+  }
+
+  /* Center all navigation links horizontally */
+  #wbw-navbar.wbw-is-scrolled .wbw-inline-nav {
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    gap: 22px;
+  }
+
+  /* Keep brand aligned to the left */
+  #wbw-navbar.wbw-is-scrolled .wbw-brand {
+    justify-self: start;
+  }
+
+  /* Keep search and CTA aligned to the right */
+  #wbw-navbar.wbw-is-scrolled .wbw-actions {
+    justify-self: end;
+  }
+}
+
+/* Smaller desktop screen */
+@media (min-width: 1024px) and (max-width: 1279px) {
+
+  #wbw-navbar.wbw-is-scrolled .wbw-inline-nav {
+    gap: 18px;
+  }
+
 }

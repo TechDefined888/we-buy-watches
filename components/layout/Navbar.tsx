@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -54,6 +55,26 @@ function SearchIcon() {
   );
 }
 
+function ValuationArrowIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M4 12h15" />
+      <path d="m13 6 6 6-6 6" />
+    </svg>
+  );
+}
+
 type BrandSearchProps = {
   id: string;
   enabled: boolean;
@@ -83,9 +104,11 @@ function BrandSearch({
   }
 
   const searchTerm = query.trim().toLowerCase();
+
   const filteredBrands = brands.filter((brand) =>
     brand.name.toLowerCase().includes(searchTerm),
   );
+
   const showResults = enabled && resultsOpen;
 
   useEffect(() => {
@@ -119,7 +142,10 @@ function BrandSearch({
     document.addEventListener("pointerdown", handleOutsideClick);
 
     return () => {
-      document.removeEventListener("pointerdown", handleOutsideClick);
+      document.removeEventListener(
+        "pointerdown",
+        handleOutsideClick,
+      );
     };
   }, []);
 
@@ -128,13 +154,16 @@ function BrandSearch({
       ref={rootRef}
       className="wbw-brand-search"
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) {
+        if (
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
           setResultsOpen(false);
         }
       }}
     >
       <div className="wbw-search-field">
         <SearchIcon />
+
         <input
           ref={inputRef}
           id={`${id}-input`}
@@ -143,7 +172,9 @@ function BrandSearch({
           disabled={!enabled}
           placeholder="Discover your watch brand"
           aria-label="Search watch brands"
-          aria-controls={showResults ? `${id}-results` : undefined}
+          aria-controls={
+            showResults ? `${id}-results` : undefined
+          }
           autoComplete="off"
           spellCheck={false}
           onFocus={() => setResultsOpen(true)}
@@ -182,7 +213,9 @@ function BrandSearch({
               </Link>
             ))
           ) : (
-            <p role="status">No matching brands found.</p>
+            <p role="status">
+              No matching brands found.
+            </p>
           )}
         </div>
       )}
@@ -192,17 +225,22 @@ function BrandSearch({
 
 export default function Navbar() {
   const pathname = usePathname();
+
   const headerRef = useRef<HTMLElement>(null);
-  const searchButtonRef = useRef<HTMLButtonElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const searchButtonRef =
+    useRef<HTMLButtonElement>(null);
+  const menuButtonRef =
+    useRef<HTMLButtonElement>(null);
 
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [previousContext, setPreviousContext] = useState({
-    pathname,
-    scrolled,
-  });
+
+  const [previousContext, setPreviousContext] =
+    useState({
+      pathname,
+      scrolled,
+    });
 
   if (
     previousContext.pathname !== pathname ||
@@ -223,23 +261,36 @@ export default function Navbar() {
       return pathname === "/";
     }
 
-    if (href === "/brands" && brands.some((brand) => pathname === brand.href)) {
+    if (
+      href === "/brands" &&
+      brands.some((brand) => pathname === brand.href)
+    ) {
       return true;
     }
 
-    return pathname === href || pathname.startsWith(`${href}/`);
+    return (
+      pathname === href ||
+      pathname.startsWith(`${href}/`)
+    );
   }
 
   function renderLinks(mobile = false) {
     return navItems.map((item) => {
       const active = isActive(item.href);
-      const linkClass = mobile ? "wbw-mobile-link" : "wbw-nav-link";
+
+      const linkClass = mobile
+        ? "wbw-mobile-link"
+        : "wbw-nav-link";
 
       return (
         <Link
           key={item.href}
           href={item.href}
-          className={active ? `${linkClass} wbw-link-active` : linkClass}
+          className={
+            active
+              ? `${linkClass} wbw-link-active`
+              : linkClass
+          }
           aria-current={active ? "page" : undefined}
           onClick={closeMenus}
         >
@@ -254,7 +305,11 @@ export default function Navbar() {
 
     function updateScroll() {
       const position = Math.max(0, window.scrollY);
-      setScrolled((previous) => (previous ? position > 40 : position > 80));
+
+      setScrolled((previous) =>
+        previous ? position > 40 : position > 80,
+      );
+
       frame = null;
     }
 
@@ -265,7 +320,10 @@ export default function Navbar() {
     }
 
     handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -301,17 +359,33 @@ export default function Navbar() {
       }
     }
 
-    document.addEventListener("pointerdown", handleOutsideClick);
-    document.addEventListener("keydown", handleEscape);
+    document.addEventListener(
+      "pointerdown",
+      handleOutsideClick,
+    );
+
+    document.addEventListener(
+      "keydown",
+      handleEscape,
+    );
 
     return () => {
-      document.removeEventListener("pointerdown", handleOutsideClick);
-      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener(
+        "pointerdown",
+        handleOutsideClick,
+      );
+
+      document.removeEventListener(
+        "keydown",
+        handleEscape,
+      );
     };
   }, [searchOpen, menuOpen]);
 
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1024px)");
+    const media = window.matchMedia(
+      "(min-width: 1024px)",
+    );
 
     function handleResize() {
       setSearchOpen(false);
@@ -324,7 +398,10 @@ export default function Navbar() {
     media.addEventListener("change", handleResize);
 
     return () => {
-      media.removeEventListener("change", handleResize);
+      media.removeEventListener(
+        "change",
+        handleResize,
+      );
     };
   }, []);
 
@@ -333,14 +410,18 @@ export default function Navbar() {
       <header
         ref={headerRef}
         id="wbw-navbar"
-        className={`wbw-scroll-header ${scrolled ? "wbw-is-scrolled" : ""}`}
+        className={`wbw-scroll-header ${
+          scrolled ? "wbw-is-scrolled" : ""
+        }`}
       >
+        {/* Announcement bar */}
         <div className="wbw-announcement">
-          <span className="wbw-announcement-line" aria-hidden="true" />
-          <p>Exceptional timepieces. Personal connections.</p>
-          <span className="wbw-announcement-line" aria-hidden="true" />
+          <p>
+            Exceptional timepieces. Personal connections.
+          </p>
         </div>
 
+        {/* Main header */}
         <div className="wbw-main">
           <div className="wbw-main-inner">
             <Link
@@ -352,15 +433,20 @@ export default function Navbar() {
               <Image
                 src="/logo/we-buy-watches-logo.png"
                 alt=""
-                width={76}
-                height={76}
+                width={88}
+                height={88}
                 priority
                 className="wbw-logo"
               />
 
               <span className="wbw-brand-copy">
-                <span className="wbw-brand-name">We Buy Watches</span>
-                <span className="wbw-brand-subtitle">Luxury Watch Referrals</span>
+                <span className="wbw-brand-name">
+                  We Buy Watches
+                </span>
+
+                <span className="wbw-brand-subtitle">
+                  Luxury Watch Referrals
+                </span>
               </span>
             </Link>
 
@@ -392,7 +478,11 @@ export default function Navbar() {
                 ref={searchButtonRef}
                 type="button"
                 className="wbw-search-toggle"
-                aria-label={searchOpen ? "Close brand search" : "Open brand search"}
+                aria-label={
+                  searchOpen
+                    ? "Close brand search"
+                    : "Open brand search"
+                }
                 aria-expanded={searchOpen}
                 aria-controls="wbw-compact-search"
                 onClick={() => {
@@ -408,15 +498,21 @@ export default function Navbar() {
                 className="wbw-valuation wbw-desktop-cta"
                 onClick={closeMenus}
               >
-                <span>Request a Private Valuation</span>
-                <span aria-hidden="true">↗</span>
+                <span>
+                  Request a Private Valuation
+                </span>
+                <ValuationArrowIcon />
               </Link>
 
               <button
                 ref={menuButtonRef}
                 type="button"
-                className={`wbw-menu-toggle ${menuOpen ? "wbw-menu-is-open" : ""}`}
-                aria-label={menuOpen ? "Close menu" : "Open menu"}
+                className={`wbw-menu-toggle ${
+                  menuOpen ? "wbw-menu-is-open" : ""
+                }`}
+                aria-label={
+                  menuOpen ? "Close menu" : "Open menu"
+                }
                 aria-expanded={menuOpen}
                 aria-controls="wbw-mobile-menu"
                 onClick={() => {
@@ -432,19 +528,26 @@ export default function Navbar() {
           </div>
         </div>
 
+        {/* Desktop bottom navigation */}
         <div
           className="wbw-bottom-wrap"
           aria-hidden={scrolled}
           inert={scrolled}
         >
-          <nav className="wbw-desktop-nav" aria-label="Main navigation">
+          <nav
+            className="wbw-desktop-nav"
+            aria-label="Main navigation"
+          >
             {renderLinks()}
           </nav>
         </div>
 
+        {/* Compact search */}
         <div
           id="wbw-compact-search"
-          className={`wbw-compact-search ${searchOpen ? "wbw-panel-open" : ""}`}
+          className={`wbw-compact-search ${
+            searchOpen ? "wbw-panel-open" : ""
+          }`}
           aria-hidden={!searchOpen}
           inert={!searchOpen}
         >
@@ -456,13 +559,19 @@ export default function Navbar() {
           />
         </div>
 
+        {/* Mobile menu */}
         <div
           id="wbw-mobile-menu"
-          className={`wbw-mobile-wrap ${menuOpen ? "wbw-mobile-open" : ""}`}
+          className={`wbw-mobile-wrap ${
+            menuOpen ? "wbw-mobile-open" : ""
+          }`}
           aria-hidden={!menuOpen}
           inert={!menuOpen}
         >
-          <nav className="wbw-mobile-nav" aria-label="Mobile navigation">
+          <nav
+            className="wbw-mobile-nav"
+            aria-label="Mobile navigation"
+          >
             <div className="wbw-mobile-links">
               {renderLinks(true)}
 
@@ -471,8 +580,10 @@ export default function Navbar() {
                 className="wbw-valuation wbw-mobile-cta"
                 onClick={closeMenus}
               >
-                <span>Request a Private Valuation</span>
-                <span aria-hidden="true">↗</span>
+                <span>
+                  Request a Private Valuation
+                </span>
+                <ValuationArrowIcon />
               </Link>
             </div>
           </nav>

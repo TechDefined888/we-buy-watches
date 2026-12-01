@@ -111,10 +111,6 @@ export default function Hero() {
       >
         <div className="max-w-[340px] sm:max-w-[720px]">
           <div className="flex items-center gap-4">
-            <span
-              aria-hidden="true"
-              className="h-px w-8 shrink-0 bg-[#C8A75E]/70"
-            />
 
             <p className="m-0 text-[9px] font-medium uppercase leading-5 tracking-[0.3em] text-[#D8BA73] sm:text-[10px]">
               WE BUY WATCHES

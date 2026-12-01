@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 
 const sectionFont = {
@@ -59,7 +60,7 @@ export default function ProcessSteps() {
       style={sectionFont}
     >
       <div className="mx-auto max-w-7xl">
-        {/* Section heading */}
+        {/* Original section heading */}
         <div className="mx-auto max-w-2xl text-center">
           <p className="m-0 text-[10px] font-semibold uppercase leading-5 tracking-[0.28em] text-[#795C27] sm:text-xs">
             Your Private Concierge Experience
@@ -83,77 +84,152 @@ export default function ProcessSteps() {
             through a private consultation, inspection arrangements
             and your selling opportunity.
           </p>
-
-          <div
-            aria-hidden="true"
-            className="mx-auto mt-6 h-px w-14 bg-[#C8A75E]"
-          />
         </div>
 
-        {/* Process cards */}
+        {/* Premium folder-style process cards */}
         <ol
           role="list"
           className="
             m-0 mt-10 grid list-none
-            grid-cols-1 items-stretch gap-5 p-0
+            grid-cols-1 items-stretch gap-6 p-0
             sm:grid-cols-2
             lg:mt-12 lg:grid-cols-4
+            lg:gap-5
           "
         >
           {steps.map((step) => (
             <li
               key={step.id}
               className="
-                flex min-w-0 flex-col
-                overflow-hidden rounded-[16px]
-                border border-[#C8A75E]/30
+                group relative flex min-w-0 flex-col
+                rounded-[22px]
+                border border-[#E8DDCA]
                 bg-white
-                shadow-[0_8px_24px_rgba(33,26,38,0.06)]
-                transition-[border-color,box-shadow] duration-300
+                shadow-[0_8px_28px_rgba(33,26,38,0.07)]
+                transition-[border-color,box-shadow,transform]
+                duration-500
+                ease-[cubic-bezier(0.22,1,0.36,1)]
+                hover:-translate-y-1
                 hover:border-[#C8A75E]/70
-                hover:shadow-[0_12px_30px_rgba(33,26,38,0.10)]
+                hover:shadow-[0_20px_45px_rgba(33,26,38,0.14)]
+                motion-reduce:transform-none
                 motion-reduce:transition-none
+                sm:rounded-[24px]
               "
             >
-              {/* Image */}
-              <div className="relative h-[210px] w-full shrink-0 overflow-hidden bg-[#211A26]">
+              {/* Folder-style image reveal */}
+              <div
+                className="
+                  relative h-[220px] w-full shrink-0
+                  overflow-hidden
+                  rounded-t-[21px]
+                  bg-[#211A26]
+                  transition-[height]
+                  duration-700
+                  ease-[cubic-bezier(0.22,1,0.36,1)]
+                  sm:h-[195px]
+                  sm:group-hover:h-[235px]
+                  lg:h-[185px]
+                  lg:group-hover:h-[225px]
+                  motion-reduce:transition-none
+                "
+              >
                 <Image
                   src={step.image}
                   alt={step.alt}
                   fill
                   sizes="(min-width: 1328px) 305px, (min-width: 1024px) calc((100vw - 108px) / 4), (min-width: 640px) calc((100vw - 68px) / 2), calc(100vw - 40px)"
-                  className="object-cover"
+                  className="
+                    object-cover
+                    transition-transform
+                    duration-700
+                    ease-[cubic-bezier(0.22,1,0.36,1)]
+                    group-hover:scale-[1.06]
+                    motion-reduce:transform-none
+                    motion-reduce:transition-none
+                  "
                   style={{
                     objectPosition: step.imagePosition,
                   }}
                 />
+
+                {/* Original subtle image gradient */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(0,0,0,0.22), transparent 55%)",
+                  }}
+                />
+
+                {/* Animated folder-cover reveal */}
+                <div
+                  aria-hidden="true"
+                  className="
+                    pointer-events-none absolute
+                    inset-x-0 bottom-0 h-[27%]
+                    bg-gradient-to-t
+                    from-white/95
+                    via-white/60
+                    to-transparent
+                    transition-[opacity,transform]
+                    duration-700
+                    ease-[cubic-bezier(0.22,1,0.36,1)]
+                    group-hover:translate-y-full
+                    group-hover:opacity-0
+                    motion-reduce:transition-none
+                  "
+                />
               </div>
 
               {/* Card content */}
-              <div className="flex flex-1 flex-col px-5 pb-6 pt-6">
-                <div
-                  aria-hidden="true"
-                  className="mb-4 h-px w-8 shrink-0 bg-[#C8A75E]"
-                />
-
+              <div
+                className="
+                  relative flex flex-1 flex-col
+                  rounded-b-[21px]
+                  bg-white
+                  px-5 pb-6 pt-6
+                  sm:px-5
+                  lg:px-6
+                "
+              >
                 <h3
                   className="
-                    m-0 text-[18px] font-medium
-                    leading-7 tracking-[-0.02em]
-                    text-[#30104B] lg:min-h-14
+                    m-0 text-[18px] font-semibold
+                    leading-[1.4]
+                    tracking-[-0.02em]
+                    text-[#30104B]
+                    lg:min-h-14
+                    lg:text-[19px]
                   "
                   style={{ fontFamily: "inherit" }}
                 >
                   {step.title}
                 </h3>
 
-                <p className="mb-0 mt-4 text-[13px] leading-7 text-[#211A26]/75">
+                <p
+                  className="
+                    mb-0 mt-4
+                    text-[13px] font-normal
+                    leading-[1.8]
+                    text-[#39313C]
+                    lg:text-[14px]
+                  "
+                >
                   {step.description}
                 </p>
 
-                {/* Supporting detail */}
+                {/* Original supporting details, improved readability */}
                 <div className="mt-auto pt-6">
-                  <p className="m-0 border-t border-[#30104B]/10 pt-4 text-xs leading-6 text-[#795C27]">
+                  <p
+                    className="
+                      m-0 text-[13px]
+                      font-normal
+                      leading-[1.85]
+                      text-[#65513D]
+                    "
+                  >
                     {step.detail}
                   </p>
                 </div>
