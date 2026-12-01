@@ -1,0 +1,8 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    # branch the live site is built from (change or delete for other projects)
+    target-branch: "feature/cloudflare-migration"
+    schedule:
+      interval: "weekly"
