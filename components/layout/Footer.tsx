@@ -45,7 +45,7 @@ const flags = [
     alt: "Australian Aboriginal flag",
   },
   {
-    src: "/images/flags/torres-strait-islander-flag (1).png",
+    src: "/images/flags/torres-strait-islander-flag.png",
     alt: "Torres Strait Islander flag",
   },
   {
